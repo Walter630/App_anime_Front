@@ -1,180 +1,124 @@
 <template>
-  <v-container
-    class="pa-0 d-flex align-center justify-center fill-height"
-    fluid
-    style="
-      background: url('/imgs/Atras.jpg') no-repeat center center / cover;
-      min-height: 100vh;
-    "
-  >
-    <v-card class="login pa-6 rounded-xl ma-5" width="400" elevation="4">
-      <v-card-title class="text-h4 text-center mb-4"
-        ><img src="/LogoYokuso.png" alt="Logo"
-      /></v-card-title>
+  <v-container fluid style="background-color: #FFEDCD; height: 100vh;">
+  <v-card class="pa-10  ma-auto " width="600px" border="1" elevation="4">
+    <div class="mb-6">
+      <img src="#" alt="AniVerse Logo" style="width: 80px; height: auto;" />
+    </div>
 
-      <form @submit.prevent="login">
-        <v-text-field
-          label="Usuário"
+    <form style="width: 348px; margin: auto;" @submit.prevent="login">
+      <v-card-title class="text-h6  mb-6 pa-0">
+        Bem vindo de volta
+      </v-card-title>
+      <div class="text-left font-weight-bold mb-1">Email</div>
+      <v-text-field
           v-model="email"
-          prepend-inner-icon="mdi-account"
+          label="Digite seu email"
           variant="outlined"
-          class="mb-2"
-          placeholder="ex: usuario@gmail.com ou admin@gmail.com"
-        >
-        </v-text-field>
+          hide-details
+          class="mb-6"
+          density="compact"
+      />
 
-        <small
-          v-if="mensagem && mensagemTipo === 'error'"
-          class="text-error d-block mb-2"
-        >
-          {{ mensagem }}
-        </small>
+      <small v-if="mensagem && mensagemTipo === 'error'" class="text-error d-block mb-3 text-left">
+        {{ mensagem }}
+      </small>
 
-        <v-text-field
-          label="Senha"
+      <div class="text-left font-weight-bold mb-1">Senha</div>
+      <v-text-field
           v-model="senha"
+          label="Digite sua senha"
           type="password"
-          prepend-inner-icon="mdi-lock"
           variant="outlined"
-          class="mb-2"
-          placeholder="ex: 123456 ou admin123"
-        >
-        </v-text-field>
+          hide-details
+          class="mb-8"
+          density="compact"
+      />
 
-        <div class="d-flex justify-end mb-4">
-          <a href="#" @click.prevent="esqueceuSenha" class="text-caption"
-            >Esqueceu senha?</a
-          >
-        </div>
+      <v-btn color="#E54040" block class="text-white" type="submit" :loading="loading" height="45">
+        ENTRAR <v-icon end>mdi-arrow-right</v-icon>
+      </v-btn>
 
-        <v-btn color="#6c63ff" block class="text-white" type="submit" :loading="loading">
-          Acessar
-        </v-btn>
+      <div class="d-flex mb-4 mt-8 text-caption">
+        Não tem conta ainda?
+      </div>
 
-        <p class="mt-2 text-center text-caption">
-          Não tem conta? <router-link to="/cadastro">Cadastre-se</router-link>
-        </p>
-      </form>
-    </v-card>
+      <v-btn color="black" block class="text-white mb-8" @click="router.push('/register')" height="45">
+        CRIAR UMA NOVA CONTA
+      </v-btn>
+
+      <div class="text-caption" style="text-align: center; ">
+        Termos e condições
+        <span style="font-size: 1.5em; vertical-align: middle;">•</span>
+        Política de privacidade
+      </div>
+    </form>
+  </v-card>
   </v-container>
-
-  <router-view />
 </template>
 
-<script>
+<script setup>
 import { ref } from "vue";
 import { useRouter } from "vue-router";
 import { useTodoStore } from "@/stores/todoStore";
 
-export default {
-  name: "Login",
-  setup() {
-    const todoStore = useTodoStore();
-    const router = useRouter();
+const todoStore = useTodoStore();
+const router = useRouter();
 
-    const email = ref("");
-    const senha = ref("");
-    const mensagem = ref("");
-    const mensagemTipo = ref("");
-    const loading = ref(false);
+const email = ref("");
+const senha = ref("");
+const mensagem = ref("");
+const mensagemTipo = ref("");
+const loading = ref(false);
 
-    // 👇 USUÁRIOS FIXOS (SIMULANDO BACKEND)
-    const usuariosFixos = [
-      {
-        id: 1,
-        nome: "Usuário Comum",
-        email: "usuario@gmail.com",
-        senha: "123456",
-        role: "user",
-      },
-      {
-        id: 2,
-        nome: "Administrador",
-        email: "admin@gmail.com",
-        senha: "admin123",
-        role: "admin",
-      },
-    ];
+const usuariosFixos = [
+  { id: 1, nome: "Usuário Comum", email: "usuario@gmail.com", senha: "123456", role: "user" },
+  { id: 2, nome: "Administrador", email: "admin@gmail.com", senha: "admin123", role: "admin" },
+];
 
-    const login = () => {
-      mensagem.value = "";
-      loading.value = true;
+const login = () => {
+  mensagem.value = "";
+  loading.value = true;
 
-      // Simula delay de rede (opcional, só para UX)
-      setTimeout(() => {
-        const usuarioEncontrado = usuariosFixos.find(
-          (u) => u.email === email.value && u.senha === senha.value
-        );
+  setTimeout(() => {
+    const usuarioEncontrado = usuariosFixos.find(
+        u => u.email === email.value && u.senha === senha.value
+    );
 
-        if (usuarioEncontrado) {
-          // ✅ Login bem-sucedido
-          const usuarioLogado = {
-            id: usuarioEncontrado.id,
-            nome: usuarioEncontrado.nome,
-            email: usuarioEncontrado.email,
-            role: usuarioEncontrado.role,
-            token: "fake-jwt-token-" + Date.now(), // Simula token
-          };
+    if (usuarioEncontrado) {
+      const usuarioLogado = {
+        id: usuarioEncontrado.id,
+        nome: usuarioEncontrado.nome,
+        email: usuarioEncontrado.email,
+        role: usuarioEncontrado.role,
+        token: "fake-jwt-token-" + Date.now(),
+      };
 
-          // Salva no store
-          todoStore.setUsuarioLogado(usuarioLogado);
+      todoStore.setUsuarioLogado(usuarioLogado);
+      localStorage.setItem("usuarioLogado", JSON.stringify(usuarioLogado));
 
-          // Salva no localStorage (para persistir entre recarregamentos)
-          localStorage.setItem("usuarioLogado", JSON.stringify(usuarioLogado));
+      email.value = "";
+      senha.value = "";
 
-          // Limpa campos
-          email.value = "";
-          senha.value = "";
+      router.push("/home");
+    } else {
+      mensagem.value = "E-mail ou senha incorretos.";
+      mensagemTipo.value = "error";
+    }
 
-          // Redireciona
-          router.push("/home");
-        } else {
-          // ❌ Credenciais inválidas
-          mensagem.value = "E-mail ou senha incorretos.";
-          mensagemTipo.value = "error";
-        }
-
-        loading.value = false;
-      }, 800); // Simula carregamento (opcional)
-    };
-
-    const esqueceuSenha = () => {
-      alert("Função de recuperação de senha ainda não implementada.");
-    };
-
-    return {
-      email,
-      senha,
-      mensagem,
-      mensagemTipo,
-      loading,
-      login,
-      esqueceuSenha,
-    };
-  },
+    loading.value = false;
+  }, 800);
 };
+// Funções não usadas no template foram removidas, como 'esqueceuSenha'
 </script>
 
 <style scoped>
-img {
-  height: 100px;
-}
-
-.login {
-  position: relative;
-  height: 75vh;
-  display: grid;
-  align-items: center;
-  background-color: rgba(0, 0, 0, 0.4); /* fundo preto com 40% de opacidade */
-  backdrop-filter: blur(4px); /* efeito de desfoque no fundo */
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.v-container {
-  padding: 0;
-}
-
 .text-white {
   color: white !important;
+}
+
+/* Garante que o texto de erro não tenha padding grande, se aplicado por padrão */
+.text-error {
+  /* Ajuste para que a mensagem de erro não ocupe o espaço de um helper-text normal */
+  font-size: 0.75rem;
 }
 </style>

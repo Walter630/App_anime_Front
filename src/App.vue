@@ -1,17 +1,15 @@
 <template>
-  <v-app theme="dark">
-    <div>
-      <div>
+  <v-app>
+      <v-main>
         <!-- Aqui vai o conteúdo das rotas -->
         <router-view />
-      </div>
-    </div>
+      </v-main>
   </v-app>
 </template>
 
 <script>
 import { onMounted, ref } from "vue";
-import { useTodoStore } from "@/stores/todoStore";
+import { useTodoStore } from "@/stores/TodoStore";
 
 export default {
   name: "App",
@@ -20,12 +18,12 @@ export default {
     const loading = ref(false);
     const todoStore = useTodoStore();
 
-    todoStore.loadUsuarioLogado();
+    todoStore.setUsuarioLogado();
 
     onMounted(async () => {
       loading.value = true;
       // Esperar as ações de pegar os todos e usuários
-      await Promise.all([todoStore.getTodos(), todoStore.getUsuario()]);
+
       loading.value = false;
     });
     // 🔥 carrega se tiver alguém logado
@@ -37,4 +35,12 @@ export default {
 };
 </script>
 
-<style></style>
+<style>
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  background-color: #0f0f0f;
+  color: white;
+}
+
+</style>

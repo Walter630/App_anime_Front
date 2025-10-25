@@ -42,7 +42,6 @@
       </v-col>
     </v-row>
 
-    <!-- Botão Admin (só aparece se for admin) -->
     <v-btn
       v-if="todoStore.userLogado?.role === 'admin'"
       @click="irPara('admin')"
@@ -54,7 +53,6 @@
       Admin
     </v-btn>
 
-    <!-- Menu de Perfil do Usuário -->
     <v-menu
       v-if="todoStore.userLogado"
       max-width="250px"
@@ -109,7 +107,6 @@
       </v-card>
     </v-menu>
 
-    <!-- Ícones de ação -->
     <v-spacer></v-spacer>
     <v-btn icon @click="router.push('/search')">
       <v-icon>mdi-magnify</v-icon>
@@ -141,72 +138,28 @@ import ListaAnimeItens from "./ListaAnimeItens.vue";
 import PesquisarAnimes from "./PesquisarAnimes.vue";
 
 export default {
-  components: {
-    ListaAnimeItens,
-    PesquisarAnimes,
-  },
+  components: { ListaAnimeItens, PesquisarAnimes },
   setup() {
     const todoStore = useTodoStore();
     const router = useRouter();
     const isDrawOpen = ref(false);
 
-    const state = reactive({
-      scrolling: false,
-    });
+    const state = reactive({ scrolling: false });
+    const irPara = () => router.push("/AdmHome");
+    const editarConta = () => todoStore.userLogado?.id && router.push({ name: "editarUsuario", params: { id: todoStore.userLogado.id } });
+    const logout = () => { todoStore.logout(); router.push("/login"); };
+    const onScroll = () => (state.scrolling = window.scrollY > 50);
 
-    const irPara = (pagina) => {
-      if (pagina === "admin") {
-        router.push("/AdmHome");
-      }
-    };
+    onMounted(() => window.addEventListener("scroll", onScroll));
+    onBeforeUnmount(() => window.removeEventListener("scroll", onScroll));
 
-    const editarConta = () => {
-      if (todoStore.userLogado?.id) {
-        router.push({ name: "editarUsuario", params: { id: todoStore.userLogado.id } });
-      }
-    };
-
-    const logout = () => {
-      todoStore.logout();
-      router.push("/login");
-    };
-
-    const onScroll = () => {
-      state.scrolling = window.scrollY > 50;
-    };
-
-    onMounted(() => {
-      window.addEventListener("scroll", onScroll);
-    });
-
-    onBeforeUnmount(() => {
-      window.removeEventListener("scroll", onScroll);
-    });
-
-    return {
-      todoStore,
-      router,
-      isDrawOpen,
-      scrolling: state.scrolling,
-      irPara,
-      editarConta,
-      logout,
-    };
+    return { todoStore, router, isDrawOpen, scrolling: state.scrolling, irPara, editarConta, logout };
   },
 };
 </script>
 
 <style scoped>
-.fundo-personalizado {
-  background-color: #0f0f0f;
-}
-
-.v-app-bar {
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-a {
-  text-decoration: none;
-  color: white;
-}
+.fundo-personalizado { background-color: #0f0f0f; }
+.v-app-bar { transition: background-color 0.3s ease, box-shadow 0.3s ease; }
+a { text-decoration: none; color: white; }
 </style>

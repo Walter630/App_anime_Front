@@ -1,24 +1,15 @@
 <template>
-  <v-container
-    class="pa-0 d-flex align-center justify-center fill-height"
-    fluid
-    style="
-      background: url('/imgs/Atras.jpg') no-repeat center center / cover;
-      min-height: 100vh;
-    "
-  >
-    <v-card
-      class="pa-6 rounded-xl ma-5 cadastro"
-      width="400"
-      elevation="4"
-      style="box-shadow: 10px 10px 20px #bec8d2, -10px -10px 20px #ffffff"
-    >
-      <v-img src="/LogoYokuso.png" pa-2 height="80"></v-img>
-      <v-card-title class="text-h4 text-center mb-3">Cadastro</v-card-title>
+  <v-container fluid style="background-color: #FFEDCD; height: 100vh;">
+    <v-card class="pa-10  ma-auto " width="600px" border="1" elevation="4">
+      <div class="mb-6">
+        <img src="#" alt="AniVerse Logo" style="width: 80px; height: auto;" />
+      </div>
 
-      <form @submit.prevent="addUsuario()">
+      <form style="width: 330px; margin: auto;" @submit.prevent="addUsuario()">
+        <v-card-title class="text-h4 mb-3">Cadastro</v-card-title>
+        <div class="text-left font-weight-bold mb-1">Nome</div>
         <v-text-field
-          label="Usuário"
+          label="Digite seu nome"
           v-model="nome"
           prepend-inner-icon="mdi-account"
           variant="outlined"
@@ -26,9 +17,9 @@
           placeholder="Nome"
         >
         </v-text-field>
-
+        <div class="text-left font-weight-bold mb-1">Email</div>
         <v-text-field
-          label="Email"
+          label="exemplo@gmail.com"
           v-model="email"
           :rules="emailRules"
           prepend-inner-icon="mdi-account"
@@ -45,8 +36,9 @@
           {{ mensagem }}
         </small>
 
+        <div class="text-left font-weight-bold mb-1">Senha</div>
         <v-text-field
-          label="Senha"
+          label="Digite sua senha"
           v-model="senha"
           :rules="senhaRules"
           type="password"
@@ -63,10 +55,23 @@
           {{ mensagem }}
         </small>
 
-        <v-btn color="#6c63ff" block class="white--text" type="submit">
-          Acessar
-          <v-icon icon="mdi-checkbox-marked-circle"></v-icon>
+        <v-btn color="#E54040" block class="text-white" type="submit" :loading="loading" height="45">
+          ENTRAR <v-icon end>mdi-arrow-right</v-icon>
         </v-btn>
+
+        <div class="d-flex mb-4 mt-8 text-caption">
+          Ja tem conta?
+        </div>
+
+        <v-btn color="black" block class="text-white mb-8" @click="$router.push('/login')" height="45">
+          ENTRAR
+        </v-btn>
+
+        <div class="text-caption" style="text-align: center; ">
+          Termos e condições
+          <span style="font-size: 1.5em; vertical-align: middle;">•</span>
+          Política de privacidade
+        </div>
       </form>
 
       <v-snackbar v-model="snackbar.visible" :color="snackbar.type" top right>
@@ -74,6 +79,7 @@
         <v-btn color="white" text @click="snackbar.visible = false">Fechar</v-btn>
       </v-snackbar>
     </v-card>
+
   </v-container>
 </template>
 
@@ -198,18 +204,5 @@ export default {
 </script>
 
 <style>
-.formulario {
-  background-color: rgba(196, 196, 196, 0.452);
-  border-radius: 10px;
-  margin: 10px;
-  padding: 20px;
-}
-.cadastro {
-  position: relative;
-  height: 75vh;
-  display: grid;
-  align-items: center;
-  background-color: rgba(0, 0, 0, 0.4); /* fundo preto com 40% de opacidade */
-  backdrop-filter: blur(4px); /* opcional: adiciona um efeito de desfoque no fundo */
-}
+
 </style>
